@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+
+# Flask
+instance/
+.env
+.flaskenv
+
+# Database
+*.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Migration (keep migrations/ in git for Flask-Migrate)
+# migrations/ should be committed
+
+# OS
+.DS_Store
+Thumbs.db

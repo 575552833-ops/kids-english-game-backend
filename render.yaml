@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: kids-english-game-backend
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn -c gunicorn.conf.py app:create_app()"
+    envVars:
+      - key: FLASK_CONFIG
+        value: app.config.ProductionConfig
+      - key: DATABASE_URL
+        value: sqlite:///prod.db
+      - key: CORS_ORIGINS
+        value: "*"  # 临时允许所有域名，部署后改为前端实际域名
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+    healthCheckPath: /health
